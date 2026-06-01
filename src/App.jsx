@@ -57,7 +57,7 @@ export default function App() {
         {/* SIDEBAR */}
         <aside className="sidebar">
           <div className="sidebar-logo">
-            <div className="logo-mark">FO Intel</div>
+            <div className="logo-mark">FO <span className="otv-chrome">INTEL</span></div>
             <div className="logo-sub">Fund Prospect CRM</div>
           </div>
 

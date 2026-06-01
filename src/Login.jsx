@@ -18,7 +18,7 @@ export default function Login() {
     <div className="login-shell">
       <div className="login-bg" />
       <div className="login-card">
-        <div className="login-logo">FO Intel</div>
+        <div className="login-logo">FO <span className="otv-chrome">INTEL</span></div>
         <div className="login-tagline">// Fund Prospect Intelligence Platform</div>
         <div className="login-title">Sign in</div>
         <form onSubmit={handleLogin}>

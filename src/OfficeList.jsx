@@ -184,7 +184,7 @@ export default function OfficeList({ onOpen }) {
     <>
       <div className="page-header">
         <div>
-          <div className="page-title">Family Office Database</div>
+          <div className="page-title">Family Office <span className="otv-chrome">Database</span></div>
           <div className="page-subtitle">{stats.total} offices tracked · {stats.researched} research complete</div>
         </div>
         <div className="flex-gap">

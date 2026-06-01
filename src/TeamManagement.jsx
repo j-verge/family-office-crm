@@ -27,7 +27,7 @@ export default function TeamManagement() {
     <>
       <div className="page-header">
         <div>
-          <div className="page-title">Team Management</div>
+          <div className="page-title">Team <span className="otv-chrome">Management</span></div>
           <div className="page-subtitle">{members.length} member{members.length !== 1 ? 's' : ''} with access</div>
         </div>
         <button className="btn btn-primary btn-sm" onClick={() => setShowInvite(true)}>+ Invite Member</button>
