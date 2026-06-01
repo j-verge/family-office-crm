@@ -97,23 +97,23 @@ export default function OfficeDetail({ office: initialOffice, onBack }) {
         </div>
 
         {tab === 'overview' && (
-
-        {/* Pitch Headline */}
-        {office.pitch_headline && (
-          <div className="headline-card">
-            <div className="headline-label">⚡ Pitch Intelligence</div>
-            <div className="headline-text">"{office.pitch_headline}"</div>
-          </div>
-        )}
-
-        {/* Tags */}
-        {(office.tags||[]).length > 0 && (
-          <div style={{marginBottom:20}}>
-            <div className="tag-row">
-              {(office.tags||[]).map(tag => <TagChip key={tag} tag={tag} />)}
+          <>
+          {/* Pitch Headline */}
+          {office.pitch_headline && (
+            <div className="headline-card">
+              <div className="headline-label">⚡ Pitch Intelligence</div>
+              <div className="headline-text">"{office.pitch_headline}"</div>
             </div>
-          </div>
-        )}
+          )}
+
+          {/* Tags */}
+          {(office.tags||[]).length > 0 && (
+            <div style={{marginBottom:20}}>
+              <div className="tag-row">
+                {(office.tags||[]).map(tag => <TagChip key={tag} tag={tag} />)}
+              </div>
+            </div>
+          )}
 
           <div className="detail-grid">
 
@@ -211,6 +211,7 @@ export default function OfficeDetail({ office: initialOffice, onBack }) {
             </div>
 
           </div>
+          </>
         )}
 
         {tab === 'crm' && (
