@@ -2,6 +2,37 @@ import { useState, useEffect } from 'react'
 import { supabase } from './supabaseClient'
 import { useAuth } from './App'
 
+
+const TAG_CATEGORY = {
+  direct_pe_focus:'strategy', has_own_pe_arm:'strategy', co_investment_focus:'strategy',
+  endowment_model:'strategy', middle_market:'strategy',
+  impact_only:'values', esg_required:'values', faith_based:'values',
+  warm_intro_required:'approach', relationship_first:'approach',
+  requires_institutional_pitch:'approach', founder_accessible:'approach',
+  not_lp:'alert', post_acquisition:'alert', post_rebrand:'alert',
+  coordinate_outreach:'alert', no_contact_info:'alert',
+  latam_network:'profile', sports_entertainment:'profile',
+  uhnw_focus:'profile', first_gen_wealth:'profile', tech_focus:'profile',
+  referral_channel:'partner', distribution_partner:'partner',
+}
+const TAG_LABELS = {
+  direct_pe_focus:'Direct PE Focus', has_own_pe_arm:'Has Own PE Arm',
+  co_investment_focus:'Co-Invest Focus', endowment_model:'Endowment Model',
+  middle_market:'Middle Market', impact_only:'Impact Only',
+  esg_required:'ESG Required', faith_based:'Faith-Based',
+  warm_intro_required:'Warm Intro Required', relationship_first:'Relationship First',
+  requires_institutional_pitch:'Institutional Pitch', founder_accessible:'Founder Accessible',
+  not_lp:'Not LP', post_acquisition:'Post-Acquisition', post_rebrand:'Post-Rebrand',
+  coordinate_outreach:'Coordinate Outreach', no_contact_info:'No Contact Info',
+  latam_network:'LatAm Network', sports_entertainment:'Sports/Entertainment',
+  uhnw_focus:'UHNW Focus', first_gen_wealth:'First-Gen Wealth', tech_focus:'Tech Focus',
+  referral_channel:'Referral Channel', distribution_partner:'Distribution Partner',
+}
+function TagChip({ tag }) {
+  const cat = TAG_CATEGORY[tag] || 'partner'
+  return <span className={`tag-chip tag-${cat}`}>{TAG_LABELS[tag]||tag}</span>
+}
+
 const METHODS = ['Email','Phone','LinkedIn','Meeting','Event','Intro/Referral','Other']
 
 function StatusBadge({ status }) {
@@ -66,6 +97,24 @@ export default function OfficeDetail({ office: initialOffice, onBack }) {
         </div>
 
         {tab === 'overview' && (
+
+        {/* Pitch Headline */}
+        {office.pitch_headline && (
+          <div className="headline-card">
+            <div className="headline-label">⚡ Pitch Intelligence</div>
+            <div className="headline-text">"{office.pitch_headline}"</div>
+          </div>
+        )}
+
+        {/* Tags */}
+        {(office.tags||[]).length > 0 && (
+          <div style={{marginBottom:20}}>
+            <div className="tag-row">
+              {(office.tags||[]).map(tag => <TagChip key={tag} tag={tag} />)}
+            </div>
+          </div>
+        )}
+
           <div className="detail-grid">
 
             {/* Contact */}
@@ -141,6 +190,19 @@ export default function OfficeDetail({ office: initialOffice, onBack }) {
                 <div style={{marginTop:8, color:'var(--text2)', fontSize:12}}>{office.research_notes}</div>
               )}
             </div>
+
+
+            {/* Strategic Notes */}
+            {office.strategic_notes && (
+              <div className="detail-card" style={{borderColor:'rgba(239,68,68,0.25)', gridColumn:'1 / -1'}}>
+                <div className="detail-card-title" style={{color:'#f87171'}}>
+                  {office.priority_tier === 'Tier 1' ? '★ Tier 1 — Strategic Intelligence' :
+                   office.priority_tier === 'Tier 2' ? '◆ Tier 2 — Strategic Intelligence' :
+                   'Strategic Intelligence'}
+                </div>
+                <div style={{color:'var(--text)', fontSize:13, lineHeight:1.8}}>{office.strategic_notes}</div>
+              </div>
+            )}
 
             {/* Internal Notes */}
             <div className="detail-card">
@@ -273,6 +335,9 @@ function EditOfficeModal({ office, onClose, onSaved }) {
               <textarea className="form-textarea" value={form.fit_assessment || ''} onChange={e => set('fit_assessment', e.target.value)} /></div>
             <div className="form-group full"><label className="form-label">Research Notes</label>
               <textarea className="form-textarea" value={form.research_notes || ''} onChange={e => set('research_notes', e.target.value)} /></div>
+            <div className="form-group full"><label className="form-label">Pitch Headline</label>
+              <input className="form-input" placeholder="One sentence — the key insight for this prospect"
+                value={form.pitch_headline||''} onChange={e=>set('pitch_headline',e.target.value)} /></div>
           </div>
         </div>
         <div className="modal-footer">
